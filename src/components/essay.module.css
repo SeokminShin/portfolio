@@ -1,0 +1,51 @@
+/* Essay pages. Colours come from the custom properties set on .shell. */
+.essay { max-width: 45.625rem; margin-inline: auto; padding-top: 0.5rem; }
+
+.header { border-bottom: 1px solid var(--portfolio-line); padding-bottom: 1.75rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; color: var(--portfolio-muted); font-size: 0.875rem; line-height: 1.6; }
+.meta a { color: var(--portfolio-accent); font-weight: 500; }
+.meta a:hover { text-decoration: underline; text-underline-offset: 0.25rem; }
+.title { margin-top: 0.875rem; font-size: 2.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.0875rem; }
+.subtitle { display: block; margin-top: 0.5rem; color: var(--portfolio-copy); font-size: 1.5rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.04375rem; }
+.summary { margin-top: 1.0625rem; color: var(--portfolio-copy); font-size: 1.0625rem; line-height: 1.75; }
+.updated { margin-top: 0.75rem; color: var(--portfolio-muted); font-size: 0.8125rem; line-height: 1.6; }
+
+.body { margin-top: 2rem; color: #334155; font-size: 1.0625rem; line-height: 1.85; }
+.body p { margin-block: 1.25rem; }
+.body h2 { margin-top: 3rem; color: var(--portfolio-ink); font-size: 1.5rem; font-weight: 650; line-height: 1.35; letter-spacing: -0.04375rem; }
+.body h3 { margin-top: 2rem; color: var(--portfolio-ink); font-size: 1.1875rem; font-weight: 600; line-height: 1.45; letter-spacing: -0.025rem; }
+.body h2 + p, .body h3 + p { margin-top: 0.75rem; }
+.body strong { color: var(--portfolio-ink); font-weight: 600; }
+.body ul, .body ol { margin-block: 1.25rem; padding-left: 1.375rem; }
+.body ul { list-style: disc; }
+.body ol { list-style: decimal; }
+.body li + li { margin-top: 0.5rem; }
+.body li::marker { color: var(--portfolio-muted); }
+.body a { color: var(--portfolio-accent); text-decoration: underline; text-decoration-color: #a31f3444; text-underline-offset: 3px; }
+
+.equation { margin-block: 1.75rem; padding-block: 0.25rem; color: var(--portfolio-ink); }
+.point { margin-block: 2rem; border-left: 2px solid var(--portfolio-accent); padding-left: 1.375rem; color: var(--portfolio-ink); font-size: 1.1875rem; font-weight: 500; line-height: 1.7; }
+.aside { margin-block: 1.75rem; border: 1px solid var(--portfolio-line); border-radius: 0.75rem; padding: 1.25rem 1.5rem; background: var(--portfolio-paper); color: var(--portfolio-copy); font-size: 1rem; line-height: 1.75; }
+.point > :first-child, .aside > :first-child { margin-top: 0; }
+.point > :last-child, .aside > :last-child { margin-bottom: 0; }
+
+.references { margin-top: 3.5rem; border-top: 1px solid var(--portfolio-line); padding-top: 1.5rem; }
+.references h2 { font-size: 1.1875rem; font-weight: 600; line-height: 1.4; }
+.references ol { display: grid; gap: 0.5rem; margin-top: 0.875rem; padding-left: 1.25rem; color: var(--portfolio-copy); font-size: 0.875rem; line-height: 1.7; list-style: decimal; }
+
+.series { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 3rem; border-top: 1px solid var(--portfolio-line); padding-top: 1.5rem; }
+.series a { display: block; }
+.series small { display: block; color: var(--portfolio-muted); font-size: 0.8125rem; line-height: 1.6; }
+.series span { display: block; margin-top: 0.25rem; color: var(--portfolio-accent); font-size: 1rem; font-weight: 500; line-height: 1.5; }
+.series a:hover span { text-decoration: underline; text-underline-offset: 0.25rem; }
+.series .next { grid-column: 2; text-align: right; }
+
+.essay a:focus-visible { outline: 2px solid var(--portfolio-accent); outline-offset: 5px; }
+
+@media (max-width: 650px) {
+  .title { font-size: 2.125rem; letter-spacing: -0.0625rem; }
+  .subtitle { font-size: 1.25rem; }
+  .summary, .body { font-size: 1rem; }
+  .point { padding-left: 1.125rem; font-size: 1.0625rem; }
+  .aside { padding: 1.125rem 1.25rem; }
+}

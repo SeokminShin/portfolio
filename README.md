@@ -41,7 +41,7 @@ src/app/                 Routes (App Router)
   coco/                  Photo gallery
   layout.tsx             Shell, navigation, site-wide metadata
   portfolio.module.css   Shared shell and Home / Research styles
-src/components/          SiteHeader, Math (KaTeX), CVModal, PawIcon
+src/components/          SiteHeader, Essay (essay frame), Math (KaTeX), CVModal, PawIcon
 src/data/posts.ts        Single source of truth for essays — data only, no imports
 src/data/research.ts     Selected contributions shown on Research
 src/lib/site.ts          Site constants, social-card wiring, per-page metadata
@@ -54,12 +54,15 @@ scripts/                 Repository checks and the card generator
 ### Adding an essay
 
 1. Add an entry to the top of `posts` in [`src/data/posts.ts`](src/data/posts.ts).
-2. Create `src/app/posts/<slug>/page.tsx` and export
-   `export const metadata = postMetadata('<slug>')`, imported from
-   [`src/lib/site.ts`](src/lib/site.ts).
+2. Create `src/app/posts/<slug>/page.tsx`, export
+   `export const metadata = postMetadata('<slug>')` from
+   [`src/lib/site.ts`](src/lib/site.ts), and wrap the text in `<Essay slug="<slug>">` from
+   [`src/components/Essay.tsx`](src/components/Essay.tsx). The frame adds the title, date, reading
+   order, references and previous/next links, so the page only holds the text.
 3. Run `npm run og` and commit the new `public/og/<slug>.png`.
 
-The blog index and homepage cards read from `posts.ts`. Home shows the introductory
+The blog index and homepage cards read from `posts.ts`. The blog index lists the essays in reading
+order (oldest first). Set `updated` when an essay is rewritten after publication. Home shows the introductory
 chemical-capacitance essay and the most recent other published essay; if the introductory essay
 is unpublished, it falls back to the two most recent essays. Optional `shortTitle` and
 `shortExcerpt` fields provide compact labels without changing essay titles or social cards.

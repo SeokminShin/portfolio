@@ -129,6 +129,10 @@ export default function Research() {
         </div>
         <ul className={styles.milestones}>
           <li>
+            <time dateTime="2026">2026</time>
+            <span>Korea–Japan Students’ Symposium · Oral presentation</span>
+          </li>
+          <li>
             <time dateTime="2024">2024</time>
             <span>Gordon Research Seminar / Conference on Electrochemistry · Poster presentation</span>
           </li>

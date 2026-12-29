@@ -1,203 +1,104 @@
-import Link from 'next/link';
+import Essay, { Aside, Eq, Point } from '@/components/Essay';
 import Math from '@/components/Math';
 import { postMetadata } from '@/lib/site';
 
-export const metadata = postMetadata('potential-we-do-not-measure');
+const SLUG = 'potential-we-do-not-measure';
+
+export const metadata = postMetadata(SLUG);
+
+const references = [
+  <>Pethica, B. A. “Are electrostatic potentials between regions of different chemical composition measurable? The Gibbs–Guggenheim principle reconsidered, extended and its consequences revisited.” <em>Phys. Chem. Chem. Phys.</em> 9, 6253–6262 (2007).</>,
+  <>Huggins, R. A. <em>Advanced Batteries: Materials Science Aspects</em>. Springer (2009).</>,
+];
 
 export default function PotentialWeDoNotMeasurePost() {
   return (
-    <article className="max-w-3xl mx-auto flex flex-col gap-6 py-10 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-20">
-
-      {/* Header */}
-      <header className="flex flex-col gap-4 border-b border-slate-200 pb-8 text-center sm:text-left">
-        <div className="flex items-center justify-center sm:justify-start gap-3 text-sm font-bold text-[#FF6C0C] uppercase tracking-wider">
-          <Link href="/posts" className="hover:text-[#A31F34] transition-colors flex items-center gap-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-            Back to Blog
-          </Link>
-          <span className="text-slate-300">•</span>
-          <span>Core Philosophy</span>
-          <span className="text-slate-300">•</span>
-          <span className="text-slate-500 font-medium">June 27, 2026</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-          The Potential We Do Not Measure
-        </h1>
-        <p className="text-lg text-slate-500 font-medium font-sans">
-          Rethinking electrochemical voltage through the Gibbs–Guggenheim principle and discovering why a voltmeter measures thermodynamics, not electrostatic potentials.
+    <Essay slug={SLUG} references={references}>
+      <Aside>
+        <p>
+          Before starting this essay, I would like to express my deepest gratitude to <strong>Professor Stephen Dongmin Kang</strong>. I assumed that I “know” electrochemistry, and he taught me the importance of “knowing precisely.” This essay started from that lesson.
         </p>
-      </header>
+      </Aside>
 
-      {/* Main Content */}
-      <div className="prose prose-slate prose-lg prose-a:no-underline max-w-none text-slate-700 leading-relaxed font-serif">
-        
-        {/* Dedication block with styled highlight for Prof. Kang */}
-        <div className="bg-[#A31F34]/5 border-l-[6px] border-[#A31F34] p-8 my-10 rounded-r-xl shadow-inner not-prose">
-          <p className="m-0 font-medium text-slate-900 text-lg italic leading-relaxed">
-            &quot;Before diving into this essay, I would like to express my deepest gratitude to <span className="text-[#A31F34] font-bold not-italic">Professor Stephen Dongmin Kang</span>. To me, who assumed I &quot;know&quot; electrochemistry, he taught the profound importance of &quot;knowing precisely&quot;—a lesson that inspired this writing.&quot;
-          </p>
-        </div>
+      <p>
+        In electrochemistry, we always start with a number. A voltmeter shows a voltage. A pH meter gives a potential reading. A battery has an open-circuit voltage, and a Pourbaix diagram is drawn as <Math math="E" /> vs pH.
+      </p>
+      <p>
+        We see these numbers every day, so it is easy to think that electrochemistry is about measuring the electrical potential difference inside matter. I also thought this way. The voltage was an electrical property for me, and thermodynamics was there to explain why it has a certain value.
+      </p>
+      <p>
+        However, the more I studied electrochemical thermodynamics, the less sure I became. What does a voltmeter actually measure? What does an electrode potential refer to? I thought I had answers to both, but I did not.
+      </p>
 
-        <p className="mb-6">
-          Electrochemistry begins with a deceptively simple number.
+      <h2>The Gibbs–Guggenheim principle</h2>
+      <p>
+        The principle was first noted by J. Willard Gibbs, and E. A. Guggenheim made it explicit later. It says that we cannot measure the electrical potential difference between two phases of different chemical composition. A better instrument does not help here. The quantity itself cannot be separated by a measurement.
+      </p>
+      <p>
+        To see why, let’s look at the electrochemical potential of a species <Math math="i" /> with charge <Math math="z_i" />.
+      </p>
+      <Eq math="\tilde{\mu}_i = \mu_i + z_i F \phi" />
+      <p>
+        We usually read this equation as a chemical part (<Math math="\mu_i" />, such as solvation, bonding, and entropy) plus an electrical part (<Math math="z_iF\phi" />, with the inner potential <Math math="\phi" />). It looks clean and simple.
+      </p>
+      <p>
+        But how can we measure <Math math="\Delta\phi" /> between two different phases? We would have to move a charge from one phase to the other without changing any chemical interaction. No change in solvation, no adsorption, no dispersion. This is not possible, because a real ion always carries its chemistry with it. We can measure the total <Math math="\Delta\tilde{\mu}_i" />. How we split it into two parts is our choice.
+      </p>
+      <Point>
+        <p>
+          The total can be measured. The split depends on a model.
         </p>
+      </Point>
 
-        <p className="mb-6">
-          A voltmeter displays a voltage. A pH meter gives a relative potential reading. A battery has an open-circuit voltage. An electrochemical double layer exhibits a potential drop. A Pourbaix diagram is drawn on an axis labeled <Math math="E \text{ vs pH}" />.
-        </p>
+      <h2>Two metals in contact</h2>
+      <p>
+        There is a classic example. Take two different metals, isolated from each other. Their Fermi levels are different. When we connect them, electrons move until the Fermi levels become equal. In this process, an internal electrical potential difference can develop between the two metals (this <Math math="\Delta\phi" /> is a part of our model, as I wrote above).
+      </p>
+      <p>
+        Now connect a voltmeter across this contact. The reading is zero.
+      </p>
+      <p>
+        This looks strange at first. But it is natural once we know what a voltmeter reads. It reads the difference in the electrochemical potential of electrons between its two terminals, <Math math="-\Delta\tilde{\mu}_{e^-}/F" />. After the electrons are equilibrated, there is no driving force left (<Math math="\Delta\tilde{\mu}_{e^-} = 0" />). So the reading is zero, whatever we assume for <Math math="\Delta\phi" />.
+      </p>
 
-        <p className="mb-6">
-          Because these numbers are so familiar, it is tempting to imagine that electrochemistry is, at its core, the science of measuring electrical potential differences inside matter. We treat voltage as a direct electrostatic property, assuming the role of thermodynamics is simply to explain why that voltage has a particular value.
-        </p>
+      <h2>Why the test charge does not work in matter</h2>
+      <p>
+        In vacuum, we define the electric potential with a test charge. We measure the force on the charge, integrate it, and get <Math math="\phi" />. I think this is where our intuition comes from.
+      </p>
+      <p>
+        Inside a liquid or a solid, an ion is not a test charge. It feels many things together:
+      </p>
+      <ul>
+        <li><strong>Solvation</strong>: the solvent molecules around the ion reorient and form a shell.</li>
+        <li><strong>Specific adsorption</strong>: the ion can be attracted to a surface by chemical affinity, regardless of the local electric field.</li>
+        <li><strong>Short-range correlations</strong>: finite size, ion pairing, and dispersion forces become important at the molecular scale.</li>
+      </ul>
+      <p>
+        So the ion responds to its total environment, and <Math math="\phi" /> is only one part of the description.
+      </p>
+      <p>
+        This also matters when we use a model. A Poisson–Boltzmann type model assumes that ions are distributed by the local electrostatic potential. It works reasonably well in a dilute solution. However, near an interface or in a concentrated electrolyte, the other interactions become large. If we still use the same model, these interactions are hidden inside a modified <Math math="\phi" />. Then we say “the double-layer potential changed,” but what changed may be the whole environment of the ion.
+      </p>
 
-        <p className="mb-6">
-          But the more I examined electrochemical thermodynamics, the less obvious this became. What does a voltmeter actually measure? What does an electrode potential actually refer to?
-        </p>
+      <h2>Back to the battery</h2>
+      <p>
+        We can read a battery in the same way. The open-circuit voltage <Math math="U" /> does not tell us the electrical potential of <Math math="\text{Li}^+" />. It is the chemical potential difference of neutral lithium between the two electrodes.
+      </p>
+      <Eq math="U = -\frac{\mu_{\text{Li}}^{\text{cathode}} - \mu_{\text{Li}}^{\text{anode}}}{F}" />
+      <p>
+        In my earlier essay, I called the battery voltage a compressed thermodynamic message from the material. I still like this expression. When Li enters the host, the chemical state of the host changes, and the chemical potential for the next Li also changes (this is the chemical capacitance). The voltage curve is a record of this change.
+      </p>
 
-        <p className="mb-6">
-          I thought I had answers to both. I did not.
-        </p>
-
-        <p className="mb-6">
-          The Gibbs–Guggenheim principle cuts right through that comfort.
-        </p>
-
-        <hr className="my-10 border-t border-slate-200" />
-
-        <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4 font-sans">The Thermodynamic Split: <Math math="\tilde{\mu}_i = \mu_i + z_i F \phi" /></h3>
-
-        <p className="mb-6">
-          The principle, originally emphasized by J. Willard Gibbs and later made explicit by E. A. Guggenheim, states that the electrical potential difference between two phases of different chemical composition cannot be measured. The problem is not a limitation of our instruments, but a fundamental property of thermodynamics: the electrostatic potential difference is not a separate, measurable observable in condensed matter.
-        </p>
-
-        <p className="mb-6">
-          To see why, consider how electrochemistry defines the energy of a charged species. For a species <Math math="i" /> with charge <Math math="z_i" />, the total work required to bring it into a phase is its electrochemical potential, <Math math="\tilde{\mu}_i" />:
-        </p>
-
-        <div className="my-8 overflow-x-auto text-center bg-slate-50/50 py-4 rounded-xl border border-slate-100">
-          <Math math="\tilde{\mu}_i = \mu_i + z_i F \phi" block className="text-xl font-semibold text-slate-900" />
-        </div>
-
-        <p className="mb-6">
-          Here, <Math math="\mu_i" /> captures the non-electrostatic contributions—solvation, chemical bonds, entropy—while <Math math="z_i F \phi" /> carries the electrostatic energy of the inner potential <Math math="\phi" />.
-        </p>
-
-        <p className="mb-6">
-          The equation looks clean. But it introduces a trap. To actually measure <Math math="\Delta \phi" /> between two phases, you would need to transfer a charge without any of the chemical interactions changing—no solvation shift, no adsorption, no dispersion. That is not physically possible. An ion cannot be stripped of its chemical nature. The decomposition of <Math math="\tilde{\mu}_i" /> is a modeling choice, not a physical separation. <span className="font-semibold text-[#A31F34] bg-[#A31F34]/5 px-2 py-0.5 rounded">The total is operational; the split is conceptual.</span>
-        </p>
-
-        <hr className="my-10 border-t border-slate-200" />
-
-        <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4 font-sans">Voltage is Not <Math math="\Delta \phi" />: The Metal–Metal Contact</h3>
-
-        <p className="mb-6">
-          A classic example makes this concrete. Imagine two different metals initially isolated. Because they have different Fermi levels, their electron chemical potentials differ.
-        </p>
-
-        <p className="mb-6">
-          When connected electrically, electrons flow until Fermi levels equilibrate. This creates a real electrostatic potential difference (<Math math="\Delta \phi" />) at the contact interface. Yet if you connect a voltmeter across this contact, the reading is exactly zero.
-        </p>
-
-        <p className="mb-6">
-          Because a voltmeter does not read <Math math="\phi" />. It measures <Math math="-\Delta \tilde{\mu}_{e^-}/F" />—the difference in electrochemical potential of electrons between its terminals. At equilibrium, that driving force is gone (<Math math="\Delta \tilde{\mu}_{e^-} = 0" />). The reading is zero.
-        </p>
-
-        <p className="mb-6">
-          A voltmeter measures the thermodynamic driving force for charge transport, not an electrostatic state of the material.
-        </p>
-
-        <hr className="my-10 border-t border-slate-200" />
-
-        <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4 font-sans">{"Why the \"Test-Charge\" Intuition Fails in Matter"}</h3>
-
-        <p className="mb-6">
-          In vacuum electrostatics, the electric potential is defined by measuring the force on a hypothetical, non-interacting test charge. Integrate that force, and you map <Math math="\phi" />.
-        </p>
-
-        <p className="mb-6">
-          Inside condensed matter, this breaks down. A charged ion is not a point charge in vacuum. When it enters a liquid or solid phase, it experiences:
-        </p>
-
-        <ul className="list-disc pl-6 mb-6 flex flex-col gap-2">
-          <li>
-            <strong className="text-slate-900">Solvation/Hydration</strong>: The surrounding solvent molecules reorient, forming a tight shell that shields the charge.
-          </li>
-          <li>
-            <strong className="text-slate-900">Specific Adsorption</strong>: Chemical affinity pulls the ion toward surfaces, regardless of the local electric field.
-          </li>
-          <li>
-            <strong className="text-slate-900">Short-range Correlations</strong>: Finite-size effects, ion pairing, and dispersion forces dominate at molecular scales.
-          </li>
-        </ul>
-
-        <p className="mb-6">
-          The ion does not respond to <Math math="\phi" /> alone. It responds to its entire chemical and physical environment. The &quot;potential of mean force&quot; driving it is a combination of chemistry and electrostatics that cannot be cleanly decoupled. Any attempt to define a potential drop across an interface—without accounting for these local chemical changes—is thermodynamically incomplete.
-        </p>
-
-        <p className="mb-6">
-          This incompleteness does not disappear just because a model is convenient. Poisson–Boltzmann-type frameworks describe double layers by assuming ions distribute based on a local electrostatic potential. That works reasonably well in dilute solutions. But near an interface, or in concentrated electrolytes, non-electrostatic interactions dominate. If we force the framework anyway, we end up hiding those specific chemical interactions inside a modified <Math math="\phi" />—the double-layer potential appears to change, while what actually changes is the total electrochemical environment of the interface.
-        </p>
-
-        <hr className="my-10 border-t border-slate-200" />
-
-        <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4 font-sans">{"Battery Voltage as a Compressed Thermodynamic Message"}</h3>
-
-        <p className="mb-6">
-          The same logic extends to how we read a battery. A lithium-ion battery is not simply a device that stores electrical energy. It stores a chemical potential difference between its electrodes.
-        </p>
-
-        <p className="mb-6">
-          The open-circuit voltage (<Math math="U" />) is not a direct measure of the electrostatic potential of <Math math="\text{Li}^+" /> ions. It reflects the chemical potential difference of neutral lithium (<Math math="\text{Li}" />) between anode and cathode:
-        </p>
-
-        <div className="my-8 overflow-x-auto text-center bg-slate-50/50 py-4 rounded-xl border border-slate-100">
-          <Math math="U = -\frac{\mu_{\text{Li}}^{\text{cathode}} - \mu_{\text{Li}}^{\text{anode}}}{F}" block className="text-xl font-semibold text-slate-900" />
-        </div>
-
-        <p className="mb-6">
-          The voltmeter reads a clean electrical signal, but that signal is a <span className="font-semibold text-[#A31F34] bg-[#A31F34]/5 px-1.5 py-0.5 rounded">compressed thermodynamic message</span>. It encodes electron transport in the wire, ion transport in the electrolyte, and chemical state changes in the intercalation electrodes—all at once.
-        </p>
-
-        <p className="mb-6">
-          In intercalation materials, this is closely tied to <strong className="text-slate-900">chemical capacitance</strong>. As ions enter the host structure, they alter the material&apos;s chemical state, shifting the chemical potential landscape for the next insertion event. The voltage curve that results is a direct record of that shifting landscape—not a simple electrostatic buildup. This is the part I find scientifically beautiful.
-        </p>
-
-        <hr className="my-10 border-t border-slate-200" />
-
-        <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4 font-sans">{"What the Principle Tells Us"}</h3>
-
-        <p className="mb-6">
-          The Gibbs–Guggenheim principle is not a constraint to limit our modeling. It is a guide to keep our physics honest.
-        </p>
-
-        <p className="mb-6">
-          <Math math="\phi" /> is a model variable—chosen by how we partition <Math math="\tilde{\mu}_i" />, not handed to us by nature. The voltage we measure is always operational: a difference in electrochemical potential (<Math math="\Delta \tilde{\mu}_{e^-}" />), not a direct window into <Math math="\phi" />. Interfacial quantities like Galvani potentials are internal descriptions that require specific models to be meaningful. They are not independent thermodynamic observables.
-        </p>
-
-        <p className="mb-6">
-          By keeping this distinction clear—between what is conceptual (<Math math="\phi" />) and what is operational (<Math math="V" />)—we avoid assigning physical reality to parameters that are artifacts of our chosen reference state.
-        </p>
-
-        <p className="mb-8">
-          Nowhere is this distinction more critical—and more routinely overlooked—than when we step into the chemistry of protons. In the next post, I want to explore the thermodynamic reality of pH: is the proton activity we measure in the laboratory a true physical state, or a beautifully constructed convention?
-        </p>
-
-        {/* References Footer */}
-        <hr className="my-16 border-t-2 border-slate-200" />
-
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 not-prose">
-          <h3 className="text-xl font-bold text-slate-900 mb-4 font-sans">References</h3>
-          <ul className="list-disc pl-5 flex flex-col gap-2 font-sans text-sm text-slate-600 leading-relaxed">
-            <li>
-              Pethica, B. A. &quot;Are electrostatic potentials between regions of different chemical composition measurable? The Gibbs–Guggenheim principle reconsidered, extended and its consequences revisited.&quot; <em>Physical Chemistry Chemical Physics</em> 9, 6253–6262 (2007).
-            </li>
-            <li>
-              Huggins, R. A. <em>Advanced Batteries: Materials Science Aspects</em>. Springer (2009).
-            </li>
-          </ul>
-        </div>
-
-      </div>
-    </article>
+      <h2>So, should we stop using <Math math="\phi" />?</h2>
+      <p>
+        I don’t think so. We need <Math math="\phi" /> to write Poisson’s equation, to describe a space charge, and to draw a double layer. It is a very useful tool. We just have to remember that it is a variable in our model. A Galvani potential difference between two different phases has a meaning only together with the model that defines it.
+      </p>
+      <p>
+        The voltage is different. It is what we measure, and it is always <Math math="\Delta\tilde{\mu}_{e^-}" />. In my opinion, keeping these two apart is what “knowing precisely” means for an electrochemist.
+      </p>
+      <p>
+        There is one more familiar number that has the same problem, and that is pH. Is the proton activity that we measure in the lab a true physical state, or is it a convention? I want to write about this in the next essay.
+      </p>
+    </Essay>
   );
 }

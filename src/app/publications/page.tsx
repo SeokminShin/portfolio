@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { social } from '@/lib/site';
+import styles from '../portfolio.module.css';
 
 const TITLE = 'Publications';
 const DESCRIPTION =
@@ -97,56 +98,42 @@ const pubs = [
 
 const OWN_NAME = "Seokmin Shin";
 
+function Authors({ names }: { names: string }) {
+  const [before, after] = names.split(OWN_NAME);
+  return <>{before}<strong>{OWN_NAME}</strong>{after}</>;
+}
+
 export default function Publications() {
-  const renderAuthors = (authorsStr: string) => {
-    const parts = authorsStr.split(OWN_NAME);
-    if (parts.length === 1) return <>{authorsStr}</>;
-
-    return (
-      <>
-        {parts.map((part, index) => (
-          <span key={index}>
-            {part}
-            {index < parts.length - 1 && (
-              <span className="font-extrabold text-[#A31F34]">{OWN_NAME}</span>
-            )}
-          </span>
-        ))}
-      </>
-    );
-  };
-
   return (
-    <div className="flex flex-col gap-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <header className="flex flex-col gap-4">
-        <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">Publications</h1>
-        <div className="flex flex-col sm:flex-row gap-5 sm:items-center mt-2 mb-4">
-          <p className="max-w-xl text-lg text-slate-600 leading-relaxed">
-            A selection of my peer-reviewed articles and research contributions.
-          </p>
-          <a href="https://scholar.google.com/citations?user=O_j4EIEAAAAJ" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-100/80 text-slate-800 font-bold rounded-full hover:bg-[#A31F34] hover:text-white transition-all duration-300 whitespace-nowrap w-fit shadow-sm border border-slate-200 group">
-            <span className="text-xl group-hover:scale-110 transition-transform" aria-hidden="true">🎓</span>
-            <span>Google Scholar</span>
-          </a>
-        </div>
+    <div className={`${styles.page} ${styles.sections}`}>
+      <header>
+        <h1 className={styles.pageTitle}>Publications</h1>
+        <p className={styles.pageIntro}>
+          My peer-reviewed articles. The list is also on{' '}
+          <a
+            className={styles.inlineLink}
+            href="https://scholar.google.com/citations?user=O_j4EIEAAAAJ"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Scholar
+          </a>.
+        </p>
       </header>
 
-      <div className="flex flex-col gap-12">
+      <div>
         {pubs.map((group) => (
-          <section key={group.year} className="flex flex-col gap-6">
-            <h2 className="text-2xl font-bold text-[#A31F34] border-b-2 border-slate-100 pb-2">{group.year}</h2>
-            <div className="flex flex-col gap-4">
+          <section key={group.year} className={styles.yearGroup} aria-labelledby={`year-${group.year}`}>
+            <h2 id={`year-${group.year}`}>{group.year}</h2>
+            <ul>
               {group.items.map((pub) => (
-                <a key={pub.link} href={pub.link} target="_blank" rel="noopener noreferrer" className="block group p-6 rounded-xl border border-slate-100 bg-white shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-[#FF6C0C] transition-all">
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#A31F34] transition-colors leading-snug">{pub.title}</h3>
-                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 mt-3 text-slate-600">
-                    <span className="font-medium text-slate-800">{renderAuthors(pub.authors)}</span>
-                    <span className="hidden sm:inline text-slate-300" aria-hidden="true">•</span>
-                    <span className="italic font-medium text-[#FF6C0C]">{pub.journal}</span>
-                  </div>
-                </a>
+                <li key={pub.link}>
+                  <a href={pub.link} target="_blank" rel="noopener noreferrer">{pub.title}</a>
+                  <p><Authors names={pub.authors} /></p>
+                  <p className={styles.venue}>{pub.journal}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         ))}
       </div>

@@ -1,208 +1,100 @@
-import Link from 'next/link';
+import Essay, { Aside, Eq, Point } from '@/components/Essay';
 import Math from '@/components/Math';
 import { postMetadata } from '@/lib/site';
 
-export const metadata = postMetadata('ph-convention-architecture');
+const SLUG = 'ph-convention-architecture';
+
+export const metadata = postMetadata(SLUG);
+
+const references = [
+  <>Lewis, G. N. &amp; Randall, M. <em>Thermodynamics and the Free Energy of Chemical Substances</em>. McGraw-Hill (1923).</>,
+  <>Guggenheim, E. A. “The conceptions of electrical potential difference between two phases and the individual activities of ions.” <em>J. Phys. Chem.</em> 33, 842–849 (1929).</>,
+  <>Buck, R. P. et al. “Measurement of pH. Definition, standards, and procedures (IUPAC Recommendations 2002).” <em>Pure Appl. Chem.</em> 74, 2169–2200 (2002).</>,
+  <>Pethica, B. A. “Are electrostatic potentials between regions of different chemical composition measurable? The Gibbs–Guggenheim principle reconsidered, extended and its consequences revisited.” <em>Phys. Chem. Chem. Phys.</em> 9, 6253–6262 (2007).</>,
+];
 
 export default function PhConventionArchitecturePost() {
   return (
-    <article className="max-w-3xl mx-auto flex flex-col gap-6 py-10 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-20">
-
-      {/* Header */}
-      <header className="flex flex-col gap-4 border-b border-slate-200 pb-8 text-center sm:text-left">
-        <div className="flex items-center justify-center sm:justify-start gap-3 text-sm font-bold text-[#FF6C0C] uppercase tracking-wider">
-          <Link href="/posts" className="hover:text-[#A31F34] transition-colors flex items-center gap-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-            Back to Blog
-          </Link>
-          <span className="text-slate-300">•</span>
-          <span>Core Philosophy</span>
-          <span className="text-slate-300">•</span>
-          <span className="text-slate-500 font-medium">July 31, 2026</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-          The Number We Agree to Trust:<br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A31F34] to-[#FF6C0C]">
-            pH and the Architecture of Convention
-          </span>
-        </h1>
-        <p className="text-lg text-slate-500 font-medium font-sans">
-          On individual ion activities, the Bates–Guggenheim convention, and why the questions we ask about battery kinetics might be arriving one step too early.
+    <Essay slug={SLUG} references={references}>
+      <Aside>
+        <p>
+          At the end of my last essay, I left a question. A voltmeter does not measure <Math math="\phi" />. It only reports a difference in electrochemical potential. Then what about pH, a number that is even more familiar to us?
         </p>
-      </header>
+      </Aside>
 
-      {/* Main Content */}
-      <div className="prose prose-slate prose-lg prose-a:no-underline max-w-none text-slate-700 leading-relaxed font-serif">
-        
-        {/* Intro Connection Box */}
-        <div className="bg-[#A31F34]/5 border-l-[6px] border-[#A31F34] p-6 my-6 rounded-r-xl shadow-inner not-prose">
-          <p className="m-0 font-medium text-slate-900 text-base leading-relaxed italic">
-            &quot;At the end of my last essay, I left off with a question: If a voltmeter never really measures <Math math="\phi" />, if it only reports a difference in electrochemical potential, then what happens when we turn to a quantity that feels even more familiar than voltage—<strong>pH</strong>?&quot;
-          </p>
-        </div>
+      <p>
+        A pH meter gives a number. We all learned how to read it before we learned what it means. Seven is neutral, below is acidic, and above is basic. We calibrate the meter with buffer solutions and write the number in our papers without hesitation.
+      </p>
+      <p>
+        However, pH has the same problem as <Math math="\phi" />. I think it is also a good example of how a field can make a trustworthy number from a quantity that is not strictly defined.
+      </p>
 
-        <p className="mb-6">
-          A pH meter gives a number. Every student learns to read it before learning what it means. Seven is neutral, below is acidic, above is basic. The number feels as solid as a length or a mass. It is calibrated against buffer solutions and reported without hesitation in nearly every experimental paper in chemistry.
+      <h2>The activity of a single ion</h2>
+      <p>
+        pH is defined with the activity of the hydrogen ion.
+      </p>
+      <Eq math="\text{pH} = -\log_{10} a(\text{H}^+)" />
+      <p>
+        It looks like an ordinary definition. But thermodynamics does not give us the activity of a single ion. In 1923, Lewis and Randall mentioned that it would be of theoretical interest if we could determine it. Six years later, Guggenheim followed the idea of Gibbs and showed why we cannot.
+      </p>
+      <p>
+        The reason is the same as in my last essay. The activity of an ion depends on the electrical state of the phase, and we cannot separate this electrical state from the chemical surroundings of the ion. When a hydrogen ion crosses a phase boundary, solvation, bonding, and electrostatics all change together.
+      </p>
+      <Eq math="\tilde{\mu}_i = \mu_i + z_i F \phi" />
+      <p>
+        The split in this equation is our choice, so the activity coefficient of a single ion is also our choice. In the strict thermodynamic sense, the individual ion activity is not a measurable quantity. The IUPAC recommendation in 2002 also says this, and it calls the definition of pH “notional.”
+      </p>
+      <p>
+        Then what is the number on the pH meter?
+      </p>
+
+      <h2>A number we agreed on</h2>
+      <p>
+        This is where the <strong>Bates–Guggenheim convention</strong> comes in. It does not find the “true” activity of the hydrogen ion. It fixes the undetermined part by agreement. After that, anyone who follows the same procedure can get the same number anywhere.
+      </p>
+      <p>
+        I like this approach. The problem of the single-ion activity was not solved. People put it aside and made a convention that is good enough, so that everyone who measures pH is measuring the same thing.
+      </p>
+      <Point>
+        <p>
+          pH is the number that a specific cell gives under a specific convention. We can trust it because we agreed on how to measure it.
         </p>
+      </Point>
 
-        <p className="mb-6">
-          But pH is not what it appears to be. Under the same Gibbs–Guggenheim reasoning that undid my confidence in <Math math="\phi" />, pH carries its own hidden fragility. I think working through it is the clearest way to see how a field builds a trustworthy number out of a quantity that is, strictly speaking, undefined.
+      <h2>Two lineages</h2>
+      <p>
+        I started to see this pattern in other places in the history of electrochemistry. For me, it is useful to think of two lineages. They study the same systems, but they ask different questions.
+      </p>
+      <h3>The operationalist lineage</h3>
+      <p>
+        This one cares about measurability first. What can we determine, and by what convention? It goes from Gibbs, through Guggenheim’s argument on individual ion activities, to the Bates–Guggenheim convention that made pH a usable number. I would also put the recent work on measurement design for batteries and electrolytes here.
+      </p>
+      <h3>The mechanistic lineage</h3>
+      <p>
+        This one asks about the microscopic mechanism. It goes from the early charge-transfer picture of Butler, Erdey-Grúz, and Volmer, through Marcus, Hush, and Gerischer, to Chidsey’s experiment on electrode kinetics. Then it continues to proton-coupled electron transfer (PCET), and now to coupled ion–electron transfer (CIET) for battery intercalation.
+      </p>
+      <p>
+        Both lineages use the same words, such as activity, potential, kinetics, and overpotential. However, they are not answering the same question. I think this is one reason why electrochemists in different subfields sometimes misunderstand each other.
+      </p>
+
+      <h2>Why this matters for batteries</h2>
+      <p>
+        Does Butler–Volmer (BV), modified BV, or CIET describe Li-intercalation kinetics correctly? This question belongs to the mechanistic lineage. It asks what happens at the interface when a Li ion and an electron cross together.
+      </p>
+      <p>
+        But in my earlier essay on the measurement challenge, we saw a problem that comes before this. The material stores the product, so the redox potential shifts while we measure (this is where chemical capacitance comes in). We cannot subtract this shift without assuming a model. So we are trying to answer a mechanistic question before we agree on what we can measure.
+      </p>
+      <p>
+        Batteries are not the only case. In electrocatalysis, the Surendranath group has worked on a similar problem. They use tools made for measurability (wireless potentiometry, membrane-separated double cells) to ask mechanistic questions about PCET. The tool comes from one lineage, and the question comes from the other. I find this combination very instructive.
+      </p>
+      <Point>
+        <p>
+          pH became a usable number after people agreed on what to define and reproduce. Maybe the “BV versus CIET” question in batteries is one step too early, and we first need our own Bates–Guggenheim moment.
         </p>
-
-        <hr className="my-10 border-t border-slate-200" />
-
-        <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4 font-sans">
-          The Quantity Nobody Can Isolate
-        </h3>
-
-        <p className="mb-6">
-          pH is defined as the negative logarithm of hydrogen ion activity:
-        </p>
-
-        <div className="my-8 overflow-x-auto text-center bg-slate-50/50 py-5 rounded-xl border border-slate-200/80 shadow-sm font-sans">
-          <Math math="\text{pH} = -\log_{10} a(\text{H}^+)" block className="text-xl font-semibold text-slate-900" />
-        </div>
-
-        <p className="mb-6">
-          It looks like an ordinary definition. But activity, for a single ionic species, is not something thermodynamics actually hands you. In 1923, Gilbert Lewis and Merle Randall raised the idea of an individual ion activity almost in passing, noting it would be of theoretical interest if such a quantity could be determined. Six years later, Guggenheim, building on Gibbs&apos; philosophy, showed why it could not. 
-        </p>
-
-        <p className="mb-6">
-          The activity of an isolated ion depends on the electrical state of the phase it sits in, and that electrical state is not something you can separate from the ion&apos;s chemical surrounding. You cannot move a hydrogen ion across a phase boundary and account for solvation, bonding, and electrostatics as three independent contributions. The electrical part and the chemical part arrive together or not at all.
-        </p>
-
-        <p className="mb-6">
-          This is the same trap described in my previous essay regarding <Math math="\phi" />:
-        </p>
-
-        <div className="my-8 overflow-x-auto text-center bg-slate-50/50 py-5 rounded-xl border border-slate-200/80 shadow-sm font-sans">
-          <Math math="\tilde{\mu}_i = \mu_i + z_i F \phi" block className="text-xl font-semibold text-slate-900" />
-        </div>
-
-        <p className="mb-6">
-          is a modeling choice, not a physical separation. Apply that same logic to a single ion&apos;s activity coefficient, and it dissolves the same way. Individual ion activity is not a hard-to-measure quantity. <span className="font-semibold text-[#A31F34] bg-[#A31F34]/5 px-2 py-0.5 rounded">It is not a quantity at all, in the strict thermodynamic sense.</span> IUPAC&apos;s own 2002 recommendation on pH measurement says as much, describing the standard definition as <em className="text-[#A31F34] font-semibold font-sans">&quot;notional.&quot;</em>
-        </p>
-
-        <p className="mb-6">
-          Thus the number printed on a pH meter is reporting something that, by the field&apos;s own admission, cannot be pinned down by any thermodynamically valid method.
-        </p>
-
-        <hr className="my-10 border-t border-slate-200" />
-
-        <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4 font-sans">
-          Choosing to Trust, Not to Discover
-        </h3>
-
-        <p className="mb-6">
-          The <strong>Bates–Guggenheim convention</strong> does not discover the &quot;true&quot; activity of a hydrogen ion. It cannot, because that quantity does not exist in the sense we usually mean by &quot;true.&quot; What it does is fix enough of the system, by agreement, that a number can be produced reproducibly, by anyone, anywhere, using the same procedure.
-        </p>
-
-        <div className="bg-[#FF6C0C]/5 border-l-[6px] border-[#FF6C0C] p-8 my-8 rounded-r-xl shadow-inner not-prose">
-          <p className="m-0 font-medium text-slate-900 text-lg leading-relaxed">
-            <span className="font-bold text-[#FF6C0C] uppercase tracking-wider block text-xs mb-1 font-sans">Key Insight</span>
-            This is exactly the move I was circling at the end of the last essay without naming it. <Math math="\Delta \tilde{\mu}_{e^-}" /> is operational. It is not a claim about what <Math math="\phi" /> truly is; it is a statement about what a specific measurement, under a specific protocol, reliably returns. pH is the same idea taken one step further. It is not a claim about the true state of a proton. It is a number that a specific cell, under a specific convention, reliably returns.
-          </p>
-        </div>
-
-        <p className="mb-6">
-          The field didn&apos;t solve the problem of individual ion activity. It set the problem aside and built something more useful: a convention rigorous enough that everyone measuring pH is, in effect, measuring the same thing, even though none of them are measuring the thing the equation appears to name.
-        </p>
-
-        <hr className="my-10 border-t border-slate-200" />
-
-        <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4 font-sans">
-          A Pattern That Keeps Repeating
-        </h3>
-
-        <p className="mb-6">
-          I have started to notice that this move shows up again and again in the history of electrochemistry, and I find it useful to think of it as two separate lineages, each asking a different kind of question about the same physical systems:
-        </p>
-
-        <div className="grid gap-6 my-8 not-prose">
-          <div className="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-[#A31F34] transition-all hover:shadow-md">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="px-2.5 py-1 text-xs font-bold bg-[#A31F34]/10 text-[#A31F34] rounded-md font-sans uppercase">
-                Lineage I
-              </span>
-              <h4 className="font-bold text-xl text-slate-900 font-sans">
-                The Operationalist Lineage
-              </h4>
-            </div>
-            <p className="text-slate-600 text-base leading-relaxed font-sans">
-              Cares about <strong>measurability first</strong>. Its central question is not <em>&quot;what is happening,&quot;</em> but <em>&quot;what can we actually pin down, and by what agreed convention.&quot;</em> This is the line that runs from Nernst&apos;s electromotive force framework, through Gibbs&apos;s observation that certain potentials are not independently accessible, through Guggenheim&apos;s refutation of individual ion activities, through the Bates–Guggenheim convention that rescues pH as a usable number, and into more recent work on measurement architectures for batteries and electrolytes.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-[#FF6C0C] transition-all hover:shadow-md">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="px-2.5 py-1 text-xs font-bold bg-[#FF6C0C]/10 text-[#FF6C0C] rounded-md font-sans uppercase">
-                Lineage II
-              </span>
-              <h4 className="font-bold text-xl text-slate-900 font-sans">
-                The Mechanistic Lineage
-              </h4>
-            </div>
-            <p className="text-slate-600 text-base leading-relaxed font-sans">
-              Asks a different question entirely: <strong>what is the microscopic mechanism?</strong> This is the line that runs from Butler&apos;s early charge-transfer picture, through Marcus and Hush&apos;s electron-transfer theory, through Gerischer, then Chidsey&apos;s application to electrode kinetics, into proton-coupled electron transfer (PCET), and now into coupled ion-electron transfer (CIET) theory for battery intercalation.
-            </p>
-          </div>
-        </div>
-
-        <p className="mb-6">
-          Both lineages use the same words: <em>activity, potential, kinetics, overpotential</em>. But they are not answering the same question, and I think conflating them is a quiet source of confusion in how electrochemists talk to each other across subfields.
-        </p>
-
-        <hr className="my-10 border-t border-slate-200" />
-
-        <h3 className="text-2xl font-bold text-slate-900 mt-10 mb-4 font-sans">
-          Why This Matters for Batteries
-        </h3>
-
-        <p className="mb-6">
-          The question of whether Butler–Volmer (BV), modified-BV or coupled ion-electron transfer (CIET) theory correctly describes Li-intercalation kinetics belongs to the mechanistic lineage. It asks what is physically happening at the interface when a lithium ion and an electron cross together.
-        </p>
-
-        <p className="mb-6">
-          But my earlier essay on the Measurement Challenge showed something uncomfortable: every popular method for extracting battery kinetics runs into the same wall that individual ion activity ran into. The quantity we want is entangled with a shifting thermodynamic reference (<span className="font-semibold text-[#A31F34] bg-[#A31F34]/5 px-2 py-0.5 rounded font-sans">which is called chemical capacitance</span>) that we cannot cleanly subtract away. We are, in a sense, trying to answer a mechanistic-lineage question before we have done the operationalist-lineage work of deciding what, exactly, can be pinned down and agreed upon.
-        </p>
-
-        <p className="mb-6">
-          This is not unique to batteries. For instance, in the catalytic field, the Surendranath group has run into a version of the similar problem in electrocatalysis, and their response is instructive: they borrow tools built for measurability (wireless potentiometry, membrane-separated double cells) to ask mechanistic questions about proton-coupled electron transfer. The tool comes from one lineage. The question comes from the other. That pairing, not a new mechanism, is often what breaks a stalemate.
-        </p>
-
-        <div className="bg-[#A31F34]/5 border-l-[6px] border-[#A31F34] p-8 my-10 rounded-r-xl shadow-inner not-prose">
-          <p className="m-0 font-medium text-slate-900 text-lg leading-relaxed italic">
-            &quot;If measurability, not mechanism, has always been the harder problem, if pH only became a usable number once the field stopped asking &apos;what is the true proton activity&apos; and started asking &apos;what can we consistently define and reproduce,&apos; then the CIET-versus-Butler-Volmer question in batteries may be arriving one step too early. Before we can decide which kinetic law holds at high overpotential, we may first need our own Bates–Guggenheim moment: not a better mechanism, but a convention rigorous enough to make the measurement itself trustworthy.&quot;
-          </p>
-        </div>
-
-        <p className="mb-6">
-          What that convention should look like, for a lithium-intercalation electrode, is the question I want to spend the next several years on.
-        </p>
-
-        {/* References Section */}
-        <div className="mt-16 pt-8 border-t border-slate-200 not-prose">
-          <h4 className="text-lg font-bold text-slate-900 mb-4 font-sans flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6C0C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6.5 6H20"/></svg>
-            References & Key Literature
-          </h4>
-          <ol className="list-decimal list-inside text-sm text-slate-600 flex flex-col gap-2 font-sans">
-            <li className="leading-relaxed">
-              Lewis, G. N. &amp; Randall, M. <em>Thermodynamics and the Free Energy of Chemical Substances</em>. McGraw-Hill (1923).
-            </li>
-            <li className="leading-relaxed">
-              Guggenheim, E. A. &quot;The conceptions of electrical potential difference between two phases and the individual activities of ions.&quot; <em>J. Phys. Chem.</em> 33, 842–849 (1929).
-            </li>
-            <li className="leading-relaxed">
-              Buck, R. P. et al. &quot;Measurement of pH. Definition, standards, and procedures (IUPAC Recommendations 2002).&quot; <em>Pure Appl. Chem.</em> 74, 2169–2200 (2002).
-            </li>
-            <li className="leading-relaxed">
-              Pethica, B. A. &quot;Are electrostatic potentials between regions of different chemical composition measurable? The Gibbs–Guggenheim principle reconsidered, extended and its consequences revisited.&quot; <em>Phys. Chem. Chem. Phys.</em> 9, 6253–6262 (2007).
-            </li>
-          </ol>
-        </div>
-
-      </div>
-    </article>
+      </Point>
+      <p>
+        What should this convention look like for a Li-intercalation electrode? This is the question I want to spend the next several years on.
+      </p>
+    </Essay>
   );
 }

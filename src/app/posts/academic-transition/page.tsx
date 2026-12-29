@@ -1,76 +1,40 @@
-import Link from 'next/link';
+import Essay, { Point } from '@/components/Essay';
 import { postMetadata } from '@/lib/site';
 
-export const metadata = postMetadata('academic-transition');
+const SLUG = 'academic-transition';
+
+export const metadata = postMetadata(SLUG);
 
 export default function AcademicTransitionPost() {
   return (
-    <article className="max-w-3xl mx-auto flex flex-col gap-6 py-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      
-      {/* Header */}
-      <header className="flex flex-col gap-4 border-b border-slate-200 pb-8 text-center sm:text-left">
-        <div className="flex items-center justify-center sm:justify-start gap-3 text-sm font-bold text-[#FF6C0C] uppercase tracking-wider">
-          <Link href="/research" className="hover:text-[#A31F34] transition-colors flex items-center gap-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-            Back to Research
-          </Link>
-          <span className="text-slate-300">•</span>
-          <span>Academic Essay</span>
-          <span className="text-slate-300">•</span>
-          <span className="text-slate-500 font-medium">March 15, 2026</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-          The Turning Point:<br/> From Catalysis to Fundamental Thermodynamics
-        </h1>
-        <p className="text-lg text-slate-500 font-medium">
-          Reflections on the limitations of macroscopic screening and my deliberate pivot towards fundamental electrochemical frameworks.
-        </p>
-      </header>
+    <Essay slug={SLUG}>
+      <p>
+        I started my doctoral study at UNIST, and most of my work there was on electrocatalysis. I studied organic and inorganic hybrid catalysts, published papers with my colleagues, and presented the results at conferences. At that time, I mostly cared about kinetic outcomes. How can we optimize the reaction pathway? How can we change the binding energies to get around the linear scaling relationships (LSRs)?
+      </p>
+      <p>
+        I enjoyed that time. However, as the research went on, I became more curious about another question. Many factors work at the same time at the interface between a solid conductor and an electrolyte. Which factor is responsible for which phenomenon? I wanted to separate them.
+      </p>
 
-      {/* Main Content */}
-      <div className="prose prose-slate prose-lg prose-a:no-underline max-w-none text-slate-700 leading-relaxed font-serif">
-        
-        <p className="mb-6">
-          My early doctoral journey at UNIST was profoundly fulfilling. Immersed in the field of electrocatalysis, I explored organic and inorganic hybrid systems, published multiple peer-reviewed papers, and presented my findings at prominent scientific conferences. My energy was focused on macroscopic kinetic outcomes—optimizing reaction pathways and manipulating binding energies to circumvent Linear Scaling Relationships (LSRs).
-        </p>
-
+      <h2>The 2024 Gordon Research Conference</h2>
+      <p>
+        The turning point was the 2024 Gordon Research Conference (GRC) on Electrochemistry. There I saw frontier research and the foundations behind it, and I also saw the limits of the conventional models I was using. I realized that evaluating a half-cell reaction or reporting a catalytic trend was not enough. The harder question was what exactly we observe, and whether we can write the measured quantities as separable variables in a rigorous framework.
+      </p>
+      <p>
+        Some personal experiences around that time also gave me a chance to think about myself. So I decided to change my direction, and I later joined Prof. Stephen Dongmin Kang’s lab. I think his framework has the physicochemical rigor that I had been looking for (without really knowing it).
+      </p>
+      <p>
+        Now I want to know why a certain behavior occurs, and when it starts to deviate from our simple assumptions and dilute limits.
+      </p>
+      <Point>
         <p>
-          However, as my research progressed, so did my relentless curiosity regarding the <em className="text-[#A31F34] font-semibold">decoupling</em> of fundamental factors—strictly identifying which specific element affects which phenomenon across the complex interfaces between solid conductors and electrolytes.
+          Before, I wanted to make a better electrode. Today, I want to understand the physical and thermodynamic principles that decide how it behaves.
         </p>
+      </Point>
 
-        <h3 className="text-2xl font-bold text-slate-900 mt-6 mb-4">The 2024 Gordon Research Conference</h3>
-        <p>
-          The true catalyst for my academic transition occurred during the <strong>2024 Gordon Research Conference (GRC) on Electrochemistry</strong>. Interacting with frontier research and the rigorous foundations of the science itself, I was exposed to the stark limitations of conventional models. I realized that merely evaluating half-cell reactions or reporting catalytic trends was insufficient; the real challenge in modern energy conversion devices lies in identifying exactly <strong>what we observe</strong> and how those <strong>measured quantities</strong> can be mapped as <strong>separable variables</strong> within a rigorous theoretical framework. This was the fundamental shift I internalized upon joining <strong>Prof. Stephen Dongmin Kang's lab</strong>; his framework provided the exact physicochemical rigor I had been subconsciously seeking—a way to move beyond empirical screening toward strict deciphering.
-        </p>
-
-        <p>
-          Coupled with pivotal personal experiences that offered me unique moments of intense introspection, I decided to aggressively shift my academic trajectory. I stopped being satisfied with simply engineering a better catalyst and instead sought the mathematical and thermodynamic truths behind <em>why</em> certain physicochemical behaviors <strong>occur</strong> or <strong>diverge</strong> beyond simplified assumptions and dilute limits.
-        </p>
-
-        <div className="bg-[#A31F34]/5 border-l-[6px] border-[#A31F34] p-8 my-10 rounded-r-xl shadow-inner">
-          <p className="m-0 font-medium text-slate-900 text-xl italic leading-relaxed">
-            "My focus has shifted from engineering the optimal electrode to strictly deciphering the fundamental physical and thermodynamic principles that define its behavior."
-          </p>
-        </div>
-
-        {/* User's Sandbox / Ongoing Thoughts */}
-        <hr className="my-16 border-t-2 border-slate-200" />
-        
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6C0C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            Ongoing Reflections
-          </h2>
-          <p className="text-slate-500 mb-6 text-sm font-sans italic leading-relaxed">
-            This section serves as an open space for my ongoing scientific inquiries. I will regularly upload hypotheses, theoretical reflections, and topics of mutual interest that challenge our current understanding of electrochemical systems.
-          </p>
-
-          <div className="bg-white border border-dashed border-slate-300 rounded-xl p-6 text-sm font-sans text-slate-500">
-            <p><strong>[Update]</strong>: My new essay on <em>Chemical Capacitance</em> and the divide between Electrocatalysis and Battery Science is now available. <Link href="/posts/chemical-capacitance" className="text-[#FF6C0C] hover:underline font-bold">Read it here.</Link></p>
-          </div>
-        </div>
-
-      </div>
-    </article>
+      <h2>What I will write here</h2>
+      <p>
+        I will use this blog as an open space for my questions, hypotheses, and thoughts on electrochemical systems. The next essay starts from one simple difference between electrocatalysis and batteries.
+      </p>
+    </Essay>
   );
 }

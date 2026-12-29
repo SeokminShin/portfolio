@@ -7,7 +7,7 @@ import { GOATCOUNTER_CODE } from '@/lib/site';
 
 declare global {
   interface Window {
-    goatcounter?: { count?: (vars: { path: string; title: string }) => void };
+    goatcounter?: { count?: (vars: { path: string; title: string; event?: boolean }) => void };
   }
 }
 
@@ -69,6 +69,20 @@ export default function Analytics() {
       clearTimeout(timer);
     };
   }, [pathname, send]);
+
+  // CV and paper links leave the site, so no pageview ever records them. Count
+  // them as events. GoatCounter's own click binding is off with `no_onload`.
+  useEffect(() => {
+    if (!GOATCOUNTER_CODE) return;
+    const onClick = (event: MouseEvent) => {
+      const href = (event.target as Element).closest?.('a')?.href ?? '';
+      if (!/\.pdf$|\/\/doi\.org\//.test(href)) return;
+      const name = href.endsWith('.pdf') ? 'cv' : href.replace(/^.*doi\.org\//, 'paper-');
+      window.goatcounter?.count?.({ path: `click-${name}`, title: href, event: true });
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
 
   if (!GOATCOUNTER_CODE) return null;
 

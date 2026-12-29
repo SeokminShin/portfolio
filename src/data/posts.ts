@@ -1,6 +1,8 @@
 export interface Post {
   title: string;
   date: string;
+  /** Set when the text was rewritten after publication; shown under the title. */
+  updated?: string;
   excerpt: string;
   slug: string;
   category: string;
@@ -25,25 +27,29 @@ const allPosts: Post[] = [
   {
     title: "The Curve We Cannot Read: On the Structural Indistinguishability of Interfacial Kinetics",
     date: "September 15, 2026",
-    excerpt: "Why Butler–Volmer, its resistance-corrected cousins, and Marcus–Hush–Chidsey/CIET kinetics all agree near equilibrium, diverge only where the data cannot yet be trusted, and what breaking that degeneracy would require.",
+    updated: "December 29, 2026",
+    excerpt: "Butler–Volmer, modified BV, MHC, and CIET become the same equation near equilibrium. Where do they start to differ, and what do we need to tell them apart?",
     slug: "kinetic-model-degeneracy",
     shortTitle: "The Curve We Cannot Read",
-    shortExcerpt: "What a current–overpotential curve can tell us about interfacial kinetics—and which questions remain open.",
+    shortExcerpt: "What a current–overpotential curve can and cannot tell us about interfacial kinetics.",
     category: "Core Philosophy",
     themeColor: "crimson"
   },
   {
     title: "The Number We Agree to Trust: pH and the Architecture of Convention",
     date: "July 31, 2026",
-    excerpt: "On individual ion activities, the Bates–Guggenheim convention, chemical capacitance, and why the questions we ask about battery kinetics might be arriving one step too early.",
+    updated: "December 29, 2026",
+    excerpt: "We cannot measure the activity of a single ion, but we trust pH every day. What can battery kinetics learn from this?",
     slug: "ph-convention-architecture",
+    shortTitle: "The Number We Agree to Trust",
     category: "Core Philosophy",
     themeColor: "amber"
   },
   {
     title: "The Potential We Do Not Measure",
     date: "June 27, 2026",
-    excerpt: "Rethinking electrochemical voltage through the Gibbs–Guggenheim principle and discovering why a voltmeter measures thermodynamics, not electrostatic potentials.",
+    updated: "December 29, 2026",
+    excerpt: "What does a voltmeter actually measure? Reading voltage again with the Gibbs–Guggenheim principle.",
     slug: "potential-we-do-not-measure",
     category: "Core Philosophy",
     themeColor: "crimson"
@@ -51,7 +57,8 @@ const allPosts: Post[] = [
   {
     title: "The Measurement Challenge: Decoupling Intercalation Kinetics",
     date: "June 15, 2026",
-    excerpt: "Reflecting on our viewpoint paper in ACS Energy Letters and exploring why redox-potential shifts render transient kinetics measurements model-dependent.",
+    updated: "December 29, 2026",
+    excerpt: "About our Viewpoint in ACS Energy Letters. We tested whether three reported methods can recover known charge-transfer kinetics.",
     slug: "measurement-challenge",
     shortTitle: "The Measurement Challenge",
     category: "Viewpoint Review",
@@ -60,7 +67,7 @@ const allPosts: Post[] = [
   {
     title: "Product Leaves, Product Stays: Chemical Capacitance",
     date: "April 29, 2026",
-    excerpt: "Unraveling the fundamental distinctions between Electrocatalysis and Battery Science through the lens of Chemical Capacitance.",
+    excerpt: "Why storing the reaction product changes how we think about electrochemical measurements.",
     slug: "chemical-capacitance",
     shortTitle: "Product Leaves, Product Stays",
     shortExcerpt: "Why storing the reaction product changes how we think about electrochemical measurements.",
@@ -70,8 +77,10 @@ const allPosts: Post[] = [
   {
     title: "The Turning Point: From Catalysis to Fundamental Thermodynamics",
     date: "March 15, 2026",
-    excerpt: "Reflections on the limitations of macroscopic screening and my deliberate pivot towards fundamental electrochemical and physical frameworks.",
+    updated: "December 29, 2026",
+    excerpt: "How I moved from making better catalysts to asking what we actually measure.",
     slug: "academic-transition",
+    shortTitle: "The Turning Point",
     category: "The Turning Point",
     themeColor: "crimson"
   }
@@ -83,6 +92,9 @@ const allPosts: Post[] = [
  * anything.
  */
 export const posts: Post[] = allPosts.filter((entry) => !entry.draft);
+
+/** Oldest first. The essays follow one line of thought, so this is how to read them. */
+export const readingOrder: Post[] = [...posts].reverse();
 
 /**
  * Looks up a published post by slug. Throws at build time rather than rendering
